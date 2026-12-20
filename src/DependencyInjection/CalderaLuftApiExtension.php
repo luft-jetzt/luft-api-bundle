@@ -6,7 +6,7 @@ use Caldera\LuftApiBundle\Client\ApiClient;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
-use Symfony\Component\HttpKernel\DependencyInjection\Extension;
+use Symfony\Component\DependencyInjection\Extension\Extension;
 
 class CalderaLuftApiExtension extends Extension
 {
@@ -23,6 +23,7 @@ class CalderaLuftApiExtension extends Extension
         $definition->setArgument(0, (string) $config['api']['hostname']);
         $definition->setArgument(1, (int) $config['api']['port']);
         $definition->setArgument(2, (bool) $config['api']['verify']);
+        $definition->setArgument(3, $config['api']['auth_bearer']);
     }
 
     public function getAlias(): string
